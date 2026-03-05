@@ -64,8 +64,8 @@ public class RegisterController {
 	            		new SetValueInSession().setValueInSession(session, registerDto.getName(), registerDto.getEmail(), registerDto.getUserName());
 	            		
 	            		session.setAttribute("phoneNumber", registerDto.getMobileNumber());
-					session.setAttribute("userPassword", registerDto.getPassword());
-					session.setAttribute("userOtp",otp1 );
+						session.setAttribute("userPassword", registerDto.getPassword());
+						session.setAttribute("userOtp",otp1 );
 	
 		                Map<String, Object> sessionUserMap =new GetValueFromSession().getSessionUserMap(session);
 		                return ResponseEntity.ok(Map.of("user", sessionUserMap));

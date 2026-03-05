@@ -44,7 +44,7 @@ public class ProfileUpdateController {
     		errorList.add(error);
     		return ResponseEntity.badRequest().body(Map.of("errors", errorList));
     	}else {
-    		return ResponseEntity.ok(Map.of("message", "User profile updated successfully"));   		 
+    		return ResponseEntity.ok(Map.of("message", "User profile updated successfully")); 
     	 }
     	
     	
