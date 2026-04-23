@@ -10,12 +10,15 @@ import javax.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.HealthPoint.Dto.DoctorCollaborationDao.DoctorProfileDTO;
+import com.HealthPoint.entity.DoctorCollaborationEntity.DoctorProfileEntity;
 import com.HealthPoint.service.DoctorCollaborationService.DoctorProfileService;
 
 import lombok.RequiredArgsConstructor;
@@ -56,5 +59,33 @@ public class DoctorProfileController {
     		errorList.add(message_error);
             return ResponseEntity.badRequest().body(Map.of("errors", errorList));
     	}
+    }
+
+    @GetMapping(value = "/getAllDoctors", produces = "application/json")
+    public ResponseEntity<?> getAllDoctors() {
+        try {
+            List<DoctorProfileEntity> doctors = service.getAllDoctors();
+            return ResponseEntity.ok(doctors);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                    .body(Map.of("error", "Failed to fetch doctors: " + e.getMessage()));
+        }
+    }
+
+    @GetMapping(value = "/searchDoctors", produces = "application/json")
+    public ResponseEntity<?> searchDoctors(
+            @RequestParam(required = false) String specialization,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) String language,
+            @RequestParam(required = false) Integer minFees,
+            @RequestParam(required = false) Integer maxFees) {
+        try {
+            List<DoctorProfileEntity> doctors = service.searchDoctors(
+                    specialization, location, language, minFees, maxFees);
+            return ResponseEntity.ok(doctors);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                    .body(Map.of("error", "Failed to search doctors: " + e.getMessage()));
+        }
     }
 }

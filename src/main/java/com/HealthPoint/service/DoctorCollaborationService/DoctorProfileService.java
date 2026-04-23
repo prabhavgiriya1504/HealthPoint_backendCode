@@ -1,5 +1,7 @@
 package com.HealthPoint.service.DoctorCollaborationService;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -57,5 +59,13 @@ public class DoctorProfileService{
 
 	    //Success
 	    return null;
+	}
+
+	public List<DoctorProfileEntity> searchDoctors(String specialization, String location, String language, Integer minFees, Integer maxFees) {
+		return doctorRepo.findDoctorsByFilters(specialization, location, language, minFees, maxFees);
+	}
+
+	public List<DoctorProfileEntity> getAllDoctors() {
+		return doctorRepo.findByAvailabilityTrue();
 	}
 }

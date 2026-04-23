@@ -21,7 +21,7 @@ public class SendMail {
         // Create a mail session with authentication
         Session session = Session.getInstance(properties, new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication("mdjavedmansoori22@gmail.com", "vykn vdsn dfnc okme"); //Replace with Gmail App Password
+                return new PasswordAuthentication("mdjavedmansoori22@gmail.com", "clds pusz hirp zykd"); //Replace with Gmail App Password
             }
         });
 

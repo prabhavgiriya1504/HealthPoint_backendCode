@@ -49,8 +49,10 @@ public class LoginController {
             if (user != null) {
                 //Set session attributes
                 new SetValueInSession().setValueInSession(session, user.getName(), user.getEmail(), user.getUserName());
-
+                 session.setAttribute("userId", user.getUserId());
+                 
                 Map<String, Object> sessionUserMap =new GetValueFromSession().getSessionUserMap(session);
+                sessionUserMap.put("userId", user.getUserId());
                 return ResponseEntity.ok(Map.of("user", sessionUserMap));
             } else {
             	errorList.add("Something went wrong, try again");
